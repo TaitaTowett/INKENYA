@@ -163,3 +163,32 @@
     @apply bg-background text-foreground;
   }
 }
+
+.wildebeest-herd {
+  --herd-tile: 900px;
+  background-image: url("/images/wildebeest-herd.png");
+  background-repeat: repeat-x;
+  background-size: var(--herd-tile) auto;
+  background-position: 0 50%;
+  animation: herd-walk 60s linear infinite;
+}
+
+.wildebeest-herd-far {
+  --herd-tile: 480px;
+  animation-duration: 75s;
+}
+
+@keyframes herd-walk {
+  from {
+    background-position: calc(var(--herd-tile) * -1) 50%;
+  }
+  to {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wildebeest-herd {
+    animation: none;
+  }
+}
