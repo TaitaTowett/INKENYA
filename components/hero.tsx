@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { Mail, Phone } from "lucide-react"
+import { assetPath } from "@/lib/utils"
 
 const PHONE_DISPLAY = "+254 739 478 556"
 const PHONE_HREF = "tel:+254739478556"
@@ -9,7 +10,7 @@ export function Hero() {
   return (
     <section id="top" className="relative flex h-svh min-h-[560px] items-center justify-center overflow-hidden">
       <Image
-        src="/images/hero-mara.png"
+        src={assetPath("/images/hero-mara.png")}
         alt="Maasai Mara savannah at dusk"
         fill
         priority
@@ -21,10 +22,12 @@ export function Hero() {
       <div
         aria-hidden="true"
         className="wildebeest-herd pointer-events-none absolute inset-x-0 bottom-[14%] h-16 opacity-70 mix-blend-multiply md:bottom-[18%] md:h-24"
+        style={{ "--herd-image": `url("${assetPath("/images/wildebeest-herd.png")}")` } as React.CSSProperties}
       />
       <div
         aria-hidden="true"
         className="wildebeest-herd wildebeest-herd-far pointer-events-none absolute inset-x-0 bottom-[20%] h-8 opacity-40 mix-blend-multiply md:bottom-[25%] md:h-12"
+        style={{ "--herd-image": `url("${assetPath("/images/wildebeest-herd.png")}")` } as React.CSSProperties}
       />
 
       <div className="relative z-10 flex w-full flex-col items-center px-6 text-center">

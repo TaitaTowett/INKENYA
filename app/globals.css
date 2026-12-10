@@ -166,7 +166,7 @@
 
 .wildebeest-herd {
   --herd-tile: 900px;
-  background-image: url("/images/wildebeest-herd.png");
+  background-image: var(--herd-image);
   background-repeat: repeat-x;
   background-size: var(--herd-tile) auto;
   background-position: 0 50%;
